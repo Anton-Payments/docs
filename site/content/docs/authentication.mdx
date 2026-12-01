@@ -34,7 +34,7 @@ The token request is the one call that has no access token yet, so its proof has
 
 `grant_type` must be `client_credentials`. There is no scope parameter. The token carries exactly the scopes your credential was created with, and `scope` in the response lists them, space-separated.
 
-`expires_in` is in seconds. A token lasts 1 hour in production and staging and 8 hours in sandbox. There are no refresh tokens: when it runs out, call the endpoint again with your secret.
+`expires_in` is in seconds. A token lasts 1 hour in production and 8 hours in sandbox. There are no refresh tokens: when it runs out, call the endpoint again with your secret.
 
 ## Sign every call
 
