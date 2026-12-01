@@ -1,4 +1,4 @@
-# anton-spec-sync sha256=8b3083b8e241f9d7be479e171f4357911ebfae7df68e6e346dcc7030a0d7792a
+# anton-spec-sync sha256=53b25e302d31a85f02b574deb79ff9f36ccc1b3e4e3f4c6fa8d693853bf238d8
 openapi: 3.1.0
 
 info:
@@ -8359,8 +8359,11 @@ components:
     InternalError:
       description: >-
         Something went wrong on our end (`api_error`: 500 `internal_error`, 502 `upstream_error`, 503
-        `service_unavailable`). The message is always generic. Safe to retry with the same
-        `Idempotency-Key`; quote `Request-Id` to support. A 503 carries `Retry-After`.
+        `service_unavailable` or `temporarily_unavailable`). The message is always generic. Safe to
+        retry with the same `Idempotency-Key`; quote `Request-Id` to support. A 503 carries
+        `Retry-After`. Any authenticated request can get a 503 `temporarily_unavailable` when the
+        account behind the credential could not be looked up: that is our failure, never a statement
+        about the account, and the same request will succeed on retry.
       headers:
         Retry-After:
           $ref: '#/components/headers/Retry-After'
