@@ -1,6 +1,6 @@
 ---
 title: Test values
-description: Put a test value in a payout's reference to make a sandbox payout fail, bounce, stall or wait for approval, on a timer short enough for a test suite.
+description: Seven words that make a sandbox payout fail, come back, stall, go on hold or wait for approval.
 kind: guide
 ---
 
@@ -10,18 +10,18 @@ Production ignores these words. Screening still runs first on every payout, and 
 
 ## The values
 
-| Value | Public statuses, in order | Webhooks | Timing |
-| --- | --- | --- | --- |
-| None | `processing`, `sent`, `completed` | `payout.processing`, `payout.sent`, `payout.completed` | About 15 s |
-| `test_failed` | `processing`, `failed` with `failure_code` `provider_rejected` | `payout.failed` | About 5 s |
-| `test_returned` | `sent`, `completed`, `returned` | `payout.completed`, then `payout.returned` | Returned about 60 s after create |
-| `test_delayed` | Stays `sent` for about a minute, then `completed` | As normal | About 60 s |
-| `test_on_hold` | `on_hold`, `processing`, `completed` | `payout.on_hold`, then as normal | Released after 2 minutes |
-| `test_cannot_be_processed` | `on_hold`, `failed` with `failure_code` `cannot_be_processed` | `payout.on_hold`, then `payout.failed` | Refused after 2 minutes |
-| `test_pending_approval` | `pending_approval`. Approved: `processing`, `completed`. Rejected or cancelled: `cancelled` | `payout.approval_required`, then `payout.approved` or `payout.cancelled` | Waits 24 hours, as in production |
-| `test_approval_expired` | `pending_approval`, `cancelled` | `payout.approval_required`, then `payout.approval_expired` | Expires after 2 minutes |
+| Value | Statuses, then webhooks | Timing |
+| --- | --- | --- |
+| None | `processing`, `sent`, `completed`<br />`payout.approved`, `payout.processing`, `payout.sent`, `payout.completed` | About 15 s |
+| `test_failed` | `processing`, `failed` with `failure_code` `provider_rejected`<br />`payout.failed` | About 5 s |
+| `test_returned` | `sent`, `completed`, `returned`<br />`payout.completed`, then `payout.returned` | Returned about 60 s after create |
+| `test_delayed` | Stays `sent` for about a minute, then `completed`<br />As normal | About 60 s |
+| `test_on_hold` | `on_hold`, `processing`, `completed`<br />`payout.on_hold`, then as normal | Released after 2 minutes |
+| `test_cannot_be_processed` | `on_hold`, `failed` with `failure_code` `cannot_be_processed`<br />`payout.on_hold`, then `payout.failed` | Refused after 2 minutes |
+| `test_pending_approval` | `pending_approval`. Approved: `processing`, `completed`. Rejected or cancelled: `cancelled`<br />`payout.approval_required`, then `payout.approved` or `payout.cancelled` | Waits 24 hours, as in production |
+| `test_approval_expired` | `pending_approval`, `cancelled`<br />`payout.approval_required`, then `payout.approval_expired` | Expires after 2 minutes |
 
-A held payout carries the same `status_message` as any other held payout. A `cannot_be_processed` failure carries the `status_message` that goes with that code.
+`payout.created` comes first for every payout created through the API. A held payout carries the same `status_message` as any other held payout. A `cannot_be_processed` failure carries the `status_message` that goes with that code.
 
 ## Try one
 
@@ -46,7 +46,7 @@ A held payout carries the same `status_message` as any other held payout. A `can
 
 ## Cancelled
 
-No value makes a payout `cancelled` on its own. Create one with `test_pending_approval`, then call [`POST /v1/payouts/{id}/cancel`](/reference/payouts/cancel-payout). A payout that is `on_hold` cannot be cancelled by you, so `test_on_hold` is no way to reach it.
+No value makes a payout `cancelled` on its own. Create one with `test_pending_approval`, then call [`POST /v1/payouts/{id}/cancel`](/reference/payouts/cancel-payout). You can't cancel a payout while it is `on_hold`.
 
 ## Approved
 
