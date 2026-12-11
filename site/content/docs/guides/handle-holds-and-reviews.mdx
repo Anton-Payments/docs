@@ -25,6 +25,8 @@ You don't need to poll for this. Read the payout once when you want to confirm w
 
 The payout's timeline is at [`GET /v1/payouts/{id}/events`](/reference/payouts/list-payout-events), oldest first. It carries each public status the payout has had and no free text, so it cannot tell you why either.
 
+In the sandbox, `test_on_hold` holds a payout and releases it after 2 minutes, and `test_cannot_be_processed` refuses it instead. See [Test values](/sandbox/test-values).
+
 ## Show your user a pending state
 
 A held payout is not a failed one. Tell your user the payout is under review and that you will update them. Don't repeat `status_message` as if it were a reason, and don't guess one. Anton doesn't give you a cause, so anything you show would be invented.

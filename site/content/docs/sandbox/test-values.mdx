@@ -1,0 +1,64 @@
+---
+title: Test values
+description: Seven words that make a sandbox payout fail, come back, stall, go on hold or wait for approval.
+kind: guide
+---
+
+Add a test value to the `reference` of a sandbox payout. It can sit anywhere in the text, in any case, as its own word: `INV-1042 test_returned` works, `INV-1042test_returned` does not.
+
+Production ignores these words. Screening still runs first on every payout, and a real screening result wins over the value.
+
+## The values
+
+| Value | Statuses, then webhooks | Timing |
+| --- | --- | --- |
+| None | `processing`, `sent`, `completed`<br />`payout.approved`, `payout.processing`, `payout.sent`, `payout.completed` | About 15 s |
+| `test_failed` | `processing`, `failed` with `failure_code` `provider_rejected`<br />`payout.failed` | About 5 s |
+| `test_returned` | `sent`, `completed`, `returned`<br />`payout.completed`, then `payout.returned` | Returned about 60 s after create |
+| `test_delayed` | Stays `sent` for about a minute, then `completed`<br />As normal | About 60 s |
+| `test_on_hold` | `on_hold`, `processing`, `completed`<br />`payout.on_hold`, then as normal | Released after 2 minutes |
+| `test_cannot_be_processed` | `on_hold`, `failed` with `failure_code` `cannot_be_processed`<br />`payout.on_hold`, then `payout.failed` | Refused after 2 minutes |
+| `test_pending_approval` | `pending_approval`. Approved: `processing`, `completed`. Rejected or cancelled: `cancelled`<br />`payout.approval_required`, then `payout.approved` or `payout.cancelled` | Waits 24 hours, as in production |
+| `test_approval_expired` | `pending_approval`, `cancelled`<br />`payout.approval_required`, then `payout.approval_expired` | Expires after 2 minutes |
+
+`payout.created` comes first for every payout created through the API. A held payout carries the same `status_message` as any other held payout. A `cannot_be_processed` failure carries the `status_message` that goes with that code.
+
+## Try one
+
+<RunStep title="Create a payout that comes back" method="POST" path="/v1/payouts"
+  headers={{ "Idempotency-Key": "payout-INV-1042" }}
+  body={{
+    beneficiary_id: "ben_01HX8Z9K0M2N3P4Q5R6S7T8UA1",
+    instrument_id: "ins_01HX8Z9K0M2N3P4Q5R6S7T8UA2",
+    source_amount: "550.00",
+    source_currency: "USD",
+    destination_amount: "500.00",
+    destination_currency: "EUR",
+    method: "sepa",
+    rail_type: "fiat",
+    fee_bearer: "merchant",
+    fixed_side: "fixed_destination",
+    purpose: "supplier_payment",
+    reference: "INV-1042 test_returned"
+  }}>
+  Runs in your sandbox. The payout reaches `completed`, and `payout.returned` follows about a minute after you create it.
+</RunStep>
+
+## Cancelled
+
+No value makes a payout `cancelled` on its own. Create one with `test_pending_approval`, then call [`POST /v1/payouts/{id}/cancel`](/reference/payouts/cancel-payout). You can't cancel a payout while it is `on_hold`.
+
+## Approved
+
+Approving takes a second person, and the creator cannot approve their own payout. It happens in the dashboard, because no API route approves a payout.
+
+Create the payout through the API. Its approval request then comes from your API key, so any team member with approve rights can approve it in the dashboard. Or invite a teammate to the sandbox and have them approve a payout you made there.
+
+<CardGroup cols={2}>
+  <Card title="Handle returns and failures" href="/guides/handle-returns-and-failures">
+    What to read on `test_failed` and `test_returned` payouts.
+  </Card>
+  <Card title="Payouts that need approval" href="/guides/payouts-that-need-approval">
+    The wait that `test_pending_approval` shortens for you.
+  </Card>
+</CardGroup>

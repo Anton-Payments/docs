@@ -18,6 +18,8 @@ Neither can be retried in place, and `failed` is final. `returned` is final too,
   For a `failed` payout, `failure_code` says what the rail reported, and `failed_at` says when. `status_message` is set only for `cannot_be_processed`.
 </RunStep>
 
+In the sandbox, put `test_failed` or `test_returned` in a payout's `reference` to get each ending. See [Test values](/sandbox/test-values).
+
 ## Failed
 
 A payout fails before it is sent, or while the rail has it. `processing` can go to `failed`, `on_hold` can go to `failed`, and so can `sent`.
