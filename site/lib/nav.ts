@@ -69,6 +69,7 @@ export const PRODUCTS: ProductNav[] = [
           shared.webhookEvents,
           { title: 'Webhook signing', href: '/concepts/webhook-signing' },
           { title: 'Sandbox test data', href: '/sandbox/test-data' },
+          { title: 'Test values', href: '/sandbox/test-values' },
         ],
       },
     ],
