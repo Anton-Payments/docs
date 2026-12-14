@@ -1,4 +1,4 @@
-# anton-spec-sync sha256=53b25e302d31a85f02b574deb79ff9f36ccc1b3e4e3f4c6fa8d693853bf238d8
+# anton-spec-sync sha256=3fcf742dda20bfbff998c5704db2d7d977ed2eac4262c69ae97bde61fee96742
 openapi: 3.1.0
 
 info:
@@ -9544,7 +9544,9 @@ components:
         reference:
           type: string
           maxLength: 100
-          description: Your own reference. Reaches the beneficiary where the rail supports it.
+          description: |-
+            Your own reference. Reaches the beneficiary where the rail supports it. In the sandbox, a
+            [test value](/sandbox/test-values) in it chooses how the payout ends.
           example: INV-1042
         external_id:
           type: string
