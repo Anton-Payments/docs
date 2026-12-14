@@ -36,6 +36,8 @@ Each carries the payout in `data.object`. `approved_at` on the payout is `null` 
   A payout that waits shows `pending_approval`, and `approved_at` stays `null` until someone approves it.
 </RunStep>
 
+In the sandbox, `test_pending_approval` in the `reference` starts a wait, and `test_approval_expired` ends it after 2 minutes. See [Test values](/sandbox/test-values).
+
 ## How the wait ends
 
 <Lifecycle states="pending_approval, processing"
