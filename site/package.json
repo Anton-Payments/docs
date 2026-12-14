@@ -13,7 +13,7 @@
   },
   "dependencies": {
     "fumadocs-core": "^16.19.10",
-    "fumadocs-mdx": "^15.6.5",
+    "fumadocs-mdx": "^16.1.1",
     "gray-matter": "^4.0.3",
     "js-yaml": "^5.5.0",
     "next": "^16.5.0",
