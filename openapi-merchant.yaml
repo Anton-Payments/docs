@@ -1,4 +1,4 @@
-# anton-spec-sync sha256=3fcf742dda20bfbff998c5704db2d7d977ed2eac4262c69ae97bde61fee96742
+# anton-spec-sync sha256=50a06d71ccfcf68323f24593efbd5aea7bd4c42d4da6bcc114f2b94da048d986
 openapi: 3.1.0
 
 info:
@@ -10027,6 +10027,7 @@ components:
       description: |
         Where a batch is in its lifecycle. `uploaded` to `validating` to `validated` (or `validation_failed`), then
         `confirmed` to `processing` to `completed`, `partial` (some rows failed) or `failed` (all rows failed).
+        A file that could not be checked within a day also ends as `failed`: upload it again.
         `cancelled` is reachable before processing begins. Treat a status you do not know as in progress.
       enum:
         - uploaded
