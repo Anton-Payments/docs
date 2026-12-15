@@ -1,4 +1,4 @@
-# anton-spec-sync sha256=50a06d71ccfcf68323f24593efbd5aea7bd4c42d4da6bcc114f2b94da048d986
+# anton-spec-sync sha256=d8b24658218592689136d6f1cd0c23e8a21afb96f0ccc433c5d9c498ae1c3016
 openapi: 3.1.0
 
 info:
@@ -8815,7 +8815,7 @@ components:
       description: |-
         Your own key/value pairs, stored and returned as-is. At most 50 keys; keys up to 40 characters and values up to 500, all strings. On a beneficiary the key `block_reason` is reserved and is refused with `422`. Anton never reads it, never logs or audits it, and never sends it to screening or risk checks, so it is not searchable. Never put personal data in it.
 
-        Do not store personal information, account numbers or credentials in metadata. Use the resource's own fields, which are tokenized.
+        Do not store personal information, account numbers or credentials in metadata. Use the resource's own fields, which are tokenized. A value that contains a card number is refused with `422`.
       maxProperties: 50
       propertyNames:
         minLength: 1
@@ -9539,21 +9539,22 @@ components:
           maxLength: 255
           description: |
             Payment purpose code, used for compliance reporting and corridor-specific rail requirements.
-            Examples: `contractor_payment`, `supplier_payment`, `salary`, `refund`.
+            Examples: `contractor_payment`, `supplier_payment`, `salary`, `refund`. Must not contain a card number.
           example: contractor_payment
         reference:
           type: string
           maxLength: 100
           description: |-
-            Your own reference. Reaches the beneficiary where the rail supports it. In the sandbox, a
-            [test value](/sandbox/test-values) in it chooses how the payout ends.
+            Your own reference. Reaches the beneficiary where the rail supports it. Must not contain a card
+            number. In the sandbox, a [test value](/sandbox/test-values) in it chooses how the payout ends.
           example: INV-1042
         external_id:
           type: string
           maxLength: 255
           description: |
             Your own identifier for the payee (CRM ID, accounting code), for reconciliation. Returned in
-            `metadata.external_id` unless `metadata` already has that key. Must not contain personal data.
+            `metadata.external_id` unless `metadata` already has that key. Must not contain personal data or a
+            card number.
         metadata:
           $ref: '#/components/schemas/Metadata'
         end_user_ip:
